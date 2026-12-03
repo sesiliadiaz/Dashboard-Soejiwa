@@ -7,7 +7,6 @@ Dashboard berbasis HTML, CSS, dan JavaScript untuk melihat dan mengelola data op
 Buka terminal PowerShell, lalu jalankan:
 
 ```powershell
-cd "C:\Users\Rafif Fikri\OneDrive\Documents\soejiwa"
 start .\index.html
 ```
 
