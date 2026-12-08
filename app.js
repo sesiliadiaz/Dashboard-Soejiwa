@@ -215,6 +215,12 @@
     search = "";
     visibleRows = 10;
     document.getElementById("sidebar").classList.remove("open");
+    const fsKey="soejiwa-font-scale";
+    let fontScale=parseFloat(localStorage.getItem(fsKey))||1;
+    const applyFont=()=>{document.documentElement.style.setProperty("--fs",fontScale);localStorage.setItem(fsKey,fontScale);};
+    document.getElementById("font-smaller").addEventListener("click",()=>{fontScale=Math.max(.8,+(fontScale-.1).toFixed(1));applyFont();});
+    document.getElementById("font-larger").addEventListener("click",()=>{fontScale=Math.min(1.8,+(fontScale+.1).toFixed(1));applyFont();});
+    applyFont();
     render();
   }
   function header(title, subtitle, right) {

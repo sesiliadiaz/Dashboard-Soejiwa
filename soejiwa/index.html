@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>Dashboard Operasional · Kedai Soejiwa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="initial-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="overview" aria-label="Kedai Soejiwa dashboard">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>soejiwa</strong><small>OPERASIONAL</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="nav-list" id="main-nav"></nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-help">
+          <div class="help-icon">?</div>
+          <div><strong>Butuh panduan?</strong><span>Pelajari cara pakai dashboard</span></div>
+          <button class="help-open" data-page="guide" aria-label="Buka panduan">↗</button>
+        </div>
+        <div class="profile">
+          <div class="avatar">KS</div>
+          <div class="profile-copy"><strong>Kedai Soejiwa</strong><span>Administrator</span></div>
+          <span class="profile-dots">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menu-toggle" aria-label="Buka menu">☰</button>
+        <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="breadcrumb-current">Ringkasan</strong></div>
+        <div class="top-actions">
+          <div class="top-date" id="current-date"></div>
+          <button class="button button-quiet" id="import-button"><span class="button-symbol">↑</span><span>Impor Excel</span></button>
+          <button class="button button-dark" id="export-button"><span class="button-symbol">↓</span><span>Ekspor Excel</span></button>
+          <input type="file" id="file-input" accept=".xlsx,.xls,.csv" hidden>
+        </div>
+      </header>
+
+      <section class="content" id="content"></section>
+    </main>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <div class="modal-layer" id="modal-layer" aria-hidden="true"></div>
+</body>
+</html>
