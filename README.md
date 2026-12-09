@@ -26,7 +26,7 @@ Alternatif: buka folder proyek di File Explorer, lalu klik dua kali `index.html`
 
 Perubahan disimpan di `localStorage` browser, bukan ke cloud. Data hanya tersedia pada browser dan profil pengguna yang sama. Gunakan Ekspor Excel untuk membuat salinan cadangan.
 
-Fitur impor dan ekspor Excel memuat library dari CDN, sehingga memerlukan koneksi internet. Fitur dashboard lainnya berjalan lokal.
+Fitur impor dan ekspor Excel memuat library dari CDN, sehingga memerlukan koneksi internet. Fitur dashboard lainnya berjalan lokal
 
 ## Berkas proyek
 
