@@ -10,7 +10,7 @@
       { id: "Stok", label: "Stok & opname", icon: "▤" },
       { id: "Mutasi", label: "Mutasi stok", icon: "⇄" },
       { id: "Gramasi", label: "Gramasi & resep", icon: "◉" },
-      { id: "Menu", label: "Menu & harga", icon: "▧" }
+      { id: "Menu", label: "Menu & hargaa", icon: "▧" }
     ] },
     { title: "TIM", items: [
       { id: "Karyawan", label: "Karyawan", icon: "♧" },
