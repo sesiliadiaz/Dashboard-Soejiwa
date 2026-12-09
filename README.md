@@ -14,7 +14,7 @@ Dashboard akan terbuka di browser default. Terminal tidak perlu dibiarkan berjal
 
 Alternatif: buka folder proyek di File Explorer, lalu klik dua kali `index.html`.
 
-## Fitur
+## Fiturr
 
 - Ringkasan keuangan, grafik pemasukan dan pengeluaran, pemasukan harian, pengeluaran per kategori, serta rekap absensi.
 - Pengelolaan transaksi, stok dan opname, mutasi stok, gramasi dan resep, menu dan harga, karyawan, absensi, serta rekap gaji.
@@ -26,7 +26,7 @@ Alternatif: buka folder proyek di File Explorer, lalu klik dua kali `index.html`
 
 Perubahan disimpan di `localStorage` browser, bukan ke cloud. Data hanya tersedia pada browser dan profil pengguna yang sama. Gunakan Ekspor Excel untuk membuat salinan cadangan.
 
-Fitur impor dan ekspor Excel memuat library dari CDN, sehingga memerlukan koneksi internet. Fitur dashboard lainnya berjalan lokal
+Fitur impor dan ekspor Excel memuat library dari CDN, sehingga memerlukan koneksi internet. Fitur dashboard lainnya berjalran lokal
 
 ## Berkas proyek
 
