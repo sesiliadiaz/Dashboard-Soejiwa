@@ -74,3 +74,48 @@ h1, h2, h3, p { margin-top: 0; }h1 { margin-bottom: 5px; font: 800 calc(24px * v
   .topbar { gap:9px; padding:0 12px; }.breadcrumbs { font-size: calc(10px * var(--fs)); gap:6px; }.breadcrumbs strong { font-size: calc(10px * var(--fs)); }.top-actions { gap:6px; }.top-actions .button { width:34px; min-width:34px; padding:0; }.top-actions .button span:last-child { display:none; }.top-actions .button-symbol { font-size: calc(16px * var(--fs)); }.content { padding:20px 12px 32px; }.page-heading { align-items:flex-start; flex-direction:column; gap:14px; margin-bottom:17px; }.page-heading h1 { font-size: calc(21px * var(--fs)); }.filters { width:100%; }.filters .filter-select { flex:1; min-width:0; }.metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }.metric-card { padding:13px; }.metric-top { margin-bottom:12px; }.metric-label { font-size: calc(9px * var(--fs)); }.metric-value { font-size: calc(17px * var(--fs)); }.metric-foot { font-size: calc(8px * var(--fs)); }.metric-card:last-child { grid-column:span 2; }.overview-grid,.lower-grid,.analytics-grid,.alarm-table-grid { gap:10px; margin-top:10px; }.card-header { padding:15px 14px 0; }.chart-legend { gap:7px; font-size: calc(8px * var(--fs)); flex-wrap:wrap; justify-content:flex-end; }.chart-wrap { height:190px; padding:7px 9px 10px; }.breakdown-body { padding:14px; }.donut-row { gap:10px; }.pie-chart { width:102px;height:102px;flex-basis:102px; }.lower-grid { margin-top:10px; }.daily-chart { height:170px; padding:6px 10px 10px; }.comparison-chart { height:180px; padding:8px 8px 10px; }.toolbar { align-items:stretch; }.toolbar-left,.toolbar-right { width:100%; }.search-input { flex:1; width:auto; }.toolbar-right .button { flex:1; }.summary-strip { gap:7px; }.summary-chip { padding:11px; }.summary-chip strong { font-size: calc(13px * var(--fs)); }.guide-grid { grid-template-columns:1fr; }.form-grid { grid-template-columns:1fr; }.field.full { grid-column:auto; }.modal { padding:18px; }.table-foot { font-size: calc(8px * var(--fs)); }.data-table th,.data-table td { padding:11px 10px; }.filter-note { align-items:flex-start; line-height:1.55; }
 }
 .font-size-control { display:flex; gap:4px; margin-right:4px; }
+/* 1. Teks lebih besar & kontras lebih jelas */
+:root { --fs: 1.25; --muted: #5f685f; --canvas: #f3f6f0; }
+.page-subtitle, .card-description, .metric-label { color: #5f685f; }
+
+/* 2. Kartu ringkasan lebih hidup */
+.summary-strip { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.summary-chip {
+  padding: 20px 22px; border-radius: 16px; border: 0;
+  border-left: 6px solid var(--green);
+}
+.summary-chip:nth-child(2) { border-left-color: var(--orange); background: #fffaf4; }
+.summary-chip:nth-child(1) { background: #f4faf5; }
+.summary-chip:nth-child(3) { background: #fff; }
+.summary-chip strong { font-size: calc(24px * var(--fs)); }
+
+/* 3. Badge jenis transaksi (perlu class dari JS, lihat di bawah) */
+.tag { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+  border-radius: 99px; font-weight: 700; font-size: calc(10px * var(--fs)); }
+.tag-in  { color: #2f704e; background: #e6f4ea; }
+.tag-in::before  { content: "↓"; }
+.tag-out { color: #b3472f; background: #fdece8; }
+.tag-out::before { content: "↑"; }
+
+/* 4. Nominal berwarna & rata kanan */
+.amt { font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+.amt-in  { color: #2f704e; }
+.amt-out { color: #c45d4e; }
+.data-table th:nth-child(6) { text-align: right; }
+
+/* 5. Baris tabel lebih lega & jelas saat disorot */
+.data-table td { padding: 16px 14px; }
+.data-table tbody tr:hover { background: #f1f8f2; }
+
+/* 6. Tombol aksi punya tulisan */
+.icon-action { width: auto; height: 34px; padding: 0 12px; font-weight: 700;
+  font-size: calc(10px * var(--fs)); }
+
+/* 7. Menu samping lebih besar & mudah ditekan */
+.nav-link { min-height: 50px; font-size: calc(13px * var(--fs)); border-radius: 12px; }
+.nav-link.active { box-shadow: inset 4px 0 0 var(--green); }
+
+/* 8. Tombol utama lebih menonjol */
+.button { min-height: 44px; border-radius: 10px; font-size: calc(11px * var(--fs)); }
+.button-dark { box-shadow: 0 6px 16px rgba(47,112,78,.25); }
+.button-orange { background: #e28d4b; border-color: #e28d4b; color: #fff; }
