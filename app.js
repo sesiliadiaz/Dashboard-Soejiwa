@@ -418,7 +418,19 @@
     const shown=filtered.slice(0,visibleRows);
     const columns=def.columns;
     const actions=sheet==="Gaji"?"":'<th>Aksi</th>';
-    const tableRows=shown.map(row=>`<tr>${columns.map(key=>`<td>${displayValue(sheet,key,columnValue(sheet,row,key),row)}</td>`).join("")}${sheet==="Gaji"?"":`<td><div class="row-actions"><button class="icon-action" data-action="edit" data-sheet="${sheet}" data-index="${row.__sourceIndex??rows.indexOf(row)}" title="Ubah">✎</button><button class="icon-action danger" data-action="delete" data-sheet="${sheet}" data-index="${row.__sourceIndex??rows.indexOf(row)}" title="Hapus">×</button></div></td>`}</tr>`).join("");
+    const tableRows=shown.map(row=>{
+      const sourceIndex=row.__sourceIndex??rows.indexOf(row);
+      const isIn=row["Jenis"]==="Pemasukan";
+      const cells=columns.map(key=>{
+        if(sheet==="Transaksi"&&key==="Jenis") return `<td><span class="tag ${isIn?"tag-in":"tag-out"}">${esc(row[key])}</span></td>`;
+        if(sheet==="Transaksi"&&key==="Jumlah (Rp)") return `<td class="amt ${isIn?"amt-in":"amt-out"}">${isIn?"+":"−"} ${idr(row[key])}</td>`;
+        return `<td>${displayValue(sheet,key,columnValue(sheet,row,key),row)}</td>`;
+      }).join("");
+      const editLabel=sheet==="Transaksi"?"✎ Ubah":"✎";
+      const deleteLabel=sheet==="Transaksi"?"✕ Hapus":"×";
+      const rowActions=sheet==="Gaji"?"":`<td><div class="row-actions"><button class="icon-action" data-action="edit" data-sheet="${sheet}" data-index="${sourceIndex}" title="Ubah">${editLabel}</button><button class="icon-action danger" data-action="delete" data-sheet="${sheet}" data-index="${sourceIndex}" title="Hapus">${deleteLabel}</button></div></td>`;
+      return `<tr>${cells}${rowActions}</tr>`;
+    }).join("");
     const topActions=sheet==="Gaji"?`<span class="badge green">${monthNames[selectedMonth-1]} ${selectedYear}</span>`:`<button class="button button-dark" data-action="add" data-sheet="${sheet}"><span class="button-symbol">＋</span>Tambah ${def.singular}</button>`;
     const total=sheet==="Stok"?`<div class="summary-strip">${summary("Total item",rows.length)}${summary("Item perlu restok",rows.filter(r=>r.Status!=="AMAN").length)}${summary("Nilai persediaan",idr(rows.reduce((s,r)=>s+num(r["Nilai Stok (Rp)"]),0),true))}</div>`:
       sheet==="Menu"?`<div class="summary-strip">${summary("Total menu",rows.length)}${summary("Menu beralarm",rows.filter(r=>r["Status Gabungan"]!=="OK").length)}${summary("Kategori",new Set(rows.map(r=>r.Kategori)).size)}</div>`:
