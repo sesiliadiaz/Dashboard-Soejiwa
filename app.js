@@ -1,6 +1,15 @@
 (() => {
   const original = window.INITIAL_DATA;
   const storageKey = "soejiwa-dashboard-v1";
+  const themeKey = "soejiwa-theme";
+  try {
+    const savedTheme = localStorage.getItem(themeKey);
+    if (savedTheme === "light" || savedTheme === "dark") {
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    }
+  } catch (error) {
+    console.warn("Preferensi tema lokal tidak dapat dibaca.", error);
+  }
   const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
   const monthShort = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
   const navGroups = [
@@ -205,6 +214,36 @@
     node.textContent = message;
     document.getElementById("toast-region").appendChild(node);
     setTimeout(() => node.remove(), 3300);
+  }
+  function isDarkTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark";
+  }
+  function addThemeButton() {
+    const actions = document.querySelector(".top-actions");
+    if (!actions || document.getElementById("themeBtn")) return;
+
+    const button = document.createElement("button");
+    button.id = "themeBtn";
+    button.type = "button";
+    button.className = "button button-quiet";
+    button.addEventListener("click", () => {
+      const nextTheme = isDarkTheme() ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", nextTheme);
+      try {
+        localStorage.setItem(themeKey, nextTheme);
+      } catch (error) {
+        console.warn("Preferensi tema lokal tidak dapat disimpan.", error);
+      }
+      paintThemeButton(button);
+    });
+    paintThemeButton(button);
+    actions.prepend(button);
+  }
+  function paintThemeButton(button) {
+    button.innerHTML = isDarkTheme()
+      ? '<span class="button-symbol">☀️</span><span>Terang</span>'
+      : '<span class="button-symbol">🌙</span><span>Gelap</span>';
+    button.setAttribute("aria-pressed", String(isDarkTheme()));
   }
   function renderNav() {
     const nav = document.getElementById("main-nav");
@@ -648,5 +687,6 @@
   document.getElementById("file-input").addEventListener("change",event=>{const file=event.target.files?.[0];if(file)importWorkbook(file);event.target.value="";});
   document.getElementById("export-button").addEventListener("click",doExport);
   document.addEventListener("keydown",event=>{if(event.key==="Escape")closeModal();});
+  addThemeButton();
   render();
 })();
