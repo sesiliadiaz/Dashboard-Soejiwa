@@ -254,12 +254,6 @@
     search = "";
     visibleRows = 10;
     document.getElementById("sidebar").classList.remove("open");
-    const fsKey="soejiwa-font-scale";
-    let fontScale=parseFloat(localStorage.getItem(fsKey))||1;
-    const applyFont=()=>{document.documentElement.style.setProperty("--fs",fontScale);localStorage.setItem(fsKey,fontScale);};
-    document.getElementById("font-smaller").addEventListener("click",()=>{fontScale=Math.max(.8,+(fontScale-.1).toFixed(1));applyFont();});
-    document.getElementById("font-larger").addEventListener("click",()=>{fontScale=Math.min(1.8,+(fontScale+.1).toFixed(1));applyFont();});
-    applyFont();
     render();
   }
   function header(title, subtitle, right) {
@@ -290,7 +284,7 @@
     return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${yLabels}${bars}</svg>`;
   }
   function pieChart(entries, total) {
-    const colors=["#477d55","#8eaa78","#e5a56d","#879cab","#d5c7a6","#b98e75","#9ebbb0"];
+    const colors=["#9271ec","#2564b1","#f0b658","#ff0e26","#27fdaf","#f34e8d","#57cdff"];
     let angle=-Math.PI/2;
     const arcs=entries.map((item,i)=>{
       const part=total?item.value/total:0;
@@ -358,7 +352,7 @@
       {key:"Alpa",name:"Alpa",className:"bar-absent"}
     ];
     const attendanceLegend=`<div class="chart-legend"><span class="legend-item"><i class="legend-dot"></i>Izin</span><span class="legend-item"><i class="legend-dot orange"></i>Sakit</span><span class="legend-item"><i class="legend-dot red"></i>Alpa</span></div>`;
-    return `${header("Ringkasan operasional", "Pantau performa usaha dan kondisi operasional dalam satu tampilan.", filters())}
+    return `${header("Dahboard Soejiwa", "Pantau performa usaha dan kondisi operasional dalam satu tampilan.", filters())}
       <div class="filter-note"><span>◷</span><span>Menampilkan performa <strong>${monthName} ${selectedYear}</strong> · Data diperbarui otomatis dari catatan operasional.</span></div>
       <div class="metric-grid">
         ${metric("Total pemasukan", idr(totals.income,true), `Dari ${totals.transactions.filter(t=>t.Jenis==="Pemasukan").length} transaksi`, "↗", "")}
@@ -687,6 +681,14 @@
   document.getElementById("file-input").addEventListener("change",event=>{const file=event.target.files?.[0];if(file)importWorkbook(file);event.target.value="";});
   document.getElementById("export-button").addEventListener("click",doExport);
   document.addEventListener("keydown",event=>{if(event.key==="Escape")closeModal();});
+
+  const fsKey="soejiwa-font-scale";
+  let fontScale=parseFloat(localStorage.getItem(fsKey))||1;
+  const applyFont=()=>{document.documentElement.style.setProperty("--fs",fontScale);localStorage.setItem(fsKey,fontScale);};
+  document.getElementById("font-smaller").addEventListener("click",()=>{fontScale=Math.max(.8,+(fontScale-.1).toFixed(1));applyFont();});
+  document.getElementById("font-larger").addEventListener("click",()=>{fontScale=Math.min(1.8,+(fontScale+.1).toFixed(1));applyFont();});
+  applyFont();
+
   addThemeButton();
   render();
 })();

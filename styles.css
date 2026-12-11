@@ -354,3 +354,33 @@ html:not([data-theme="dark"]) .nav-link.active {
 html:not([data-theme="dark"]) .nav-divider { background: var(--line); }
 html:not([data-theme="dark"]) .sidebar-help { background: #f5f6fb; }
 html:not([data-theme="dark"]) .profile { border-top-color: var(--line); }
+
+/* ===== WARNA GRAFIK ===== */
+:root {
+  --g1: #9271ec;
+  --g2: #27fdaf;
+  --g3: #2564b1;
+  --g4: #f0b658;
+  --g5: #ff0e26;
+}
+
+/* Legenda "Pemasukan / Pengeluaran" */
+.chart-legend .legend-dot { background: var(--g1); }
+.chart-legend .legend-dot.orange { background: var(--g2); }
+
+/* Batang grafik */
+.bar, .bar-sale, .bar-leave { fill: var(--g1); }
+.bar:hover { fill: #a98bf5; }
+.bar-sick { fill: var(--g2); }
+
+/* Batang progres per kategori */
+.expense-list .expense-row:nth-child(1) .progress i { background: var(--g1); }
+.expense-list .expense-row:nth-child(2) .progress i { background: var(--g3); }
+.expense-list .expense-row:nth-child(3) .progress i { background: var(--g4); }
+.expense-list .expense-row:nth-child(4) .progress i { background: var(--g5); }
+
+/* Titik legenda pie */
+.donut-legend .donut-item:nth-child(1) .legend-dot { background: var(--g1) !important; }
+.donut-legend .donut-item:nth-child(2) .legend-dot { background: var(--g3) !important; }
+.donut-legend .donut-item:nth-child(3) .legend-dot { background: var(--g4) !important; }
+.donut-legend .donut-item:nth-child(4) .legend-dot { background: var(--g5) !important; }
