@@ -74,48 +74,283 @@ h1, h2, h3, p { margin-top: 0; }h1 { margin-bottom: 5px; font: 800 calc(24px * v
   .topbar { gap:9px; padding:0 12px; }.breadcrumbs { font-size: calc(10px * var(--fs)); gap:6px; }.breadcrumbs strong { font-size: calc(10px * var(--fs)); }.top-actions { gap:6px; }.top-actions .button { width:34px; min-width:34px; padding:0; }.top-actions .button span:last-child { display:none; }.top-actions .button-symbol { font-size: calc(16px * var(--fs)); }.content { padding:20px 12px 32px; }.page-heading { align-items:flex-start; flex-direction:column; gap:14px; margin-bottom:17px; }.page-heading h1 { font-size: calc(21px * var(--fs)); }.filters { width:100%; }.filters .filter-select { flex:1; min-width:0; }.metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }.metric-card { padding:13px; }.metric-top { margin-bottom:12px; }.metric-label { font-size: calc(9px * var(--fs)); }.metric-value { font-size: calc(17px * var(--fs)); }.metric-foot { font-size: calc(8px * var(--fs)); }.metric-card:last-child { grid-column:span 2; }.overview-grid,.lower-grid,.analytics-grid,.alarm-table-grid { gap:10px; margin-top:10px; }.card-header { padding:15px 14px 0; }.chart-legend { gap:7px; font-size: calc(8px * var(--fs)); flex-wrap:wrap; justify-content:flex-end; }.chart-wrap { height:190px; padding:7px 9px 10px; }.breakdown-body { padding:14px; }.donut-row { gap:10px; }.pie-chart { width:102px;height:102px;flex-basis:102px; }.lower-grid { margin-top:10px; }.daily-chart { height:170px; padding:6px 10px 10px; }.comparison-chart { height:180px; padding:8px 8px 10px; }.toolbar { align-items:stretch; }.toolbar-left,.toolbar-right { width:100%; }.search-input { flex:1; width:auto; }.toolbar-right .button { flex:1; }.summary-strip { gap:7px; }.summary-chip { padding:11px; }.summary-chip strong { font-size: calc(13px * var(--fs)); }.guide-grid { grid-template-columns:1fr; }.form-grid { grid-template-columns:1fr; }.field.full { grid-column:auto; }.modal { padding:18px; }.table-foot { font-size: calc(8px * var(--fs)); }.data-table th,.data-table td { padding:11px 10px; }.filter-note { align-items:flex-start; line-height:1.55; }
 }
 .font-size-control { display:flex; gap:4px; margin-right:4px; }
-/* 1. Teks lebih besar & kontras lebih jelas */
-:root { --fs: 1.25; --muted: #5f685f; --canvas: #f3f6f0; }
-.page-subtitle, .card-description, .metric-label { color: #5f685f; }
+/* =====================================================
+   TEMA SOEJIWA - gaya CoreUI (sidebar navy + kartu warna)
+   Pasang SETELAH styles.css supaya menimpa warna lama.
+   ===================================================== */
 
-/* 2. Kartu ringkasan lebih hidup */
-.summary-strip { grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.summary-chip {
-  padding: 20px 22px; border-radius: 16px; border: 0;
-  border-left: 6px solid var(--green);
+/* ---------- 1. Warna dasar ---------- */
+:root {
+  --ink: #2a3042;
+  --muted: #667085;
+  --line: #e3e6ee;
+  --paper: #ffffff;
+  --canvas: #f3f4f7;
+
+  /* "green" dipakai di seluruh CSS lama, sekarang jadi ungu */
+  --green: #5856d6;
+  --green-dark: #4a47c0;
+  --green-soft: #ececfb;
+  --orange: #f9b115;
+  --red: #e55353;
+
+  --c-navy: #212631;
+  --c-purple: #5856d6;
+  --c-blue: #3399ff;
+  --c-yellow: #f0a30a;
+  --c-red: #e55353;
+  --c-green: #2eb85c;
+  --c-indigo: #321fdb;
+
+  --shadow: 0 2px 8px rgba(33, 38, 49, .07);
 }
-.summary-chip:nth-child(2) { border-left-color: var(--orange); background: #fffaf4; }
-.summary-chip:nth-child(1) { background: #f4faf5; }
-.summary-chip:nth-child(3) { background: #fff; }
-.summary-chip strong { font-size: calc(24px * var(--fs)); }
 
-/* 3. Badge jenis transaksi (perlu class dari JS, lihat di bawah) */
-.tag { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
-  border-radius: 99px; font-weight: 700; font-size: calc(10px * var(--fs)); }
-.tag-in  { color: #2f704e; background: #e6f4ea; }
-.tag-in::before  { content: "↓"; }
-.tag-out { color: #b3472f; background: #fdece8; }
-.tag-out::before { content: "↑"; }
+.card { border-color: var(--line); }
+.topbar { background: var(--paper); }
 
-/* 4. Nominal berwarna & rata kanan */
-.amt { font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
-.amt-in  { color: #2f704e; }
-.amt-out { color: #c45d4e; }
-.data-table th:nth-child(6) { text-align: right; }
+/* =====================================================
+   TEMA SOEJIWA - gaya CoreUI (sidebar navy + kartu warna)
+   Pasang SETELAH styles.css supaya menimpa warna lama.
+   ===================================================== */
 
-/* 5. Baris tabel lebih lega & jelas saat disorot */
-.data-table td { padding: 16px 14px; }
-.data-table tbody tr:hover { background: #f1f8f2; }
+/* ---------- 1. Warna dasar ---------- */
+:root {
+  --ink: #2a3042;
+  --muted: #667085;
+  --line: #e3e6ee;
+  --paper: #ffffff;
+  --canvas: #f3f4f7;
 
-/* 6. Tombol aksi punya tulisan */
-.icon-action { width: auto; height: 34px; padding: 0 12px; font-weight: 700;
-  font-size: calc(10px * var(--fs)); }
+  /* "green" dipakai di seluruh CSS lama, sekarang jadi ungu */
+  --green: #5856d6;
+  --green-dark: #4a47c0;
+  --green-soft: #ececfb;
+  --orange: #f9b115;
+  --red: #e55353;
 
-/* 7. Menu samping lebih besar & mudah ditekan */
-.nav-link { min-height: 50px; font-size: calc(13px * var(--fs)); border-radius: 12px; }
-.nav-link.active { box-shadow: inset 4px 0 0 var(--green); }
+  --c-navy: #212631;
+  --c-purple: #5856d6;
+  --c-blue: #3399ff;
+  --c-yellow: #f0a30a;
+  --c-red: #e55353;
+  --c-green: #2eb85c;
+  --c-indigo: #321fdb;
 
-/* 8. Tombol utama lebih menonjol */
-.button { min-height: 44px; border-radius: 10px; font-size: calc(11px * var(--fs)); }
-.button-dark { box-shadow: 0 6px 16px rgba(47,112,78,.25); }
-.button-orange { background: #e28d4b; border-color: #e28d4b; color: #fff; }
+  --shadow: 0 2px 8px rgba(33, 38, 49, .07);
+}
+
+.card { border-color: var(--line); }
+.topbar { background: var(--paper); }
+
+/* ---------- 2. Sidebar (terang dulu, gelap diatur di bagian mode gelap) ---------- */
+.sidebar { background: var(--paper); border-right: 1px solid var(--line); }
+.brand-copy strong { color: var(--ink); }
+.brand-copy small { color: #8a90a2; }
+.brand-mark { background: var(--green-soft); }
+.brand-mark span { background: var(--c-purple); }
+.sidebar-label { color: #9aa1b5; }
+
+.nav-link { color: #5a6378; }
+.nav-link:hover { background: #f4f5fa; color: var(--ink); }
+.nav-link.active {
+  color: var(--green-dark);
+  background: var(--green-soft);
+  box-shadow: inset 4px 0 0 var(--c-purple);
+}
+.nav-divider { background: var(--line); }
+.nav-count { color: #fff; background: var(--c-red); }
+
+.sidebar-help { background: #f5f6fb; }
+.sidebar-help strong { color: var(--ink); }
+.sidebar-help span, .help-open { color: var(--muted); }
+.help-icon { background: var(--c-purple); color: #fff; }
+
+.profile { border-top-color: var(--line); }
+.profile-copy strong { color: var(--ink); }
+.profile-copy span, .profile-dots { color: var(--muted); }
+
+/* ---------- 3. Kartu angka warna-warni (halaman Beranda) ---------- */
+.metric-card { border: 0; color: #fff; box-shadow: 0 6px 16px rgba(33, 38, 49, .14); }
+.metric-card:nth-child(1) { background: var(--c-purple); }
+.metric-card:nth-child(2) { background: var(--c-blue); }
+.metric-card:nth-child(3) { background: var(--c-yellow); }
+.metric-card:nth-child(4) { background: var(--c-red); }
+.metric-card:nth-child(5) { background: var(--c-green); }
+.metric-card:nth-child(6) { background: var(--c-indigo); }
+
+.metric-label, .metric-value, .metric-foot,
+.metric-foot .positive, .metric-foot .warning { color: #fff; }
+.metric-label, .metric-foot { opacity: .92; }
+.metric-icon, .metric-icon.orange, .metric-icon.blue, .metric-icon.red {
+  background: rgba(255, 255, 255, .22);
+  color: #fff;
+}
+
+/* ---------- 4. Kartu ringkasan (halaman Catatan Keuangan) ---------- */
+.summary-chip { border: 0; border-radius: 12px; color: #fff; box-shadow: 0 6px 16px rgba(33, 38, 49, .14); }
+.summary-chip span { color: rgba(255, 255, 255, .92); }
+.summary-chip strong { color: #fff; }
+.summary-chip:nth-child(1) { background: var(--c-green); }
+.summary-chip:nth-child(2) { background: var(--c-red); }
+.summary-chip:nth-child(3) { background: var(--c-purple); }
+
+/* ---------- 5. Tombol ---------- */
+.button-dark {
+  background: var(--c-purple);
+  border-color: var(--c-purple);
+  box-shadow: 0 6px 16px rgba(88, 86, 214, .3);
+}
+.button-dark:hover { background: #4a47c0; }
+.button-orange { background: var(--c-yellow); border-color: var(--c-yellow); color: #fff; }
+.button-quiet:hover { border-color: #c9c7f4; color: var(--c-purple); }
+
+.filter-select:focus, .field input:focus, .field select:focus, .field textarea:focus {
+  border-color: #8f8dff;
+  box-shadow: 0 0 0 3px rgba(88, 86, 214, .15);
+}
+
+/* ---------- 6. Tabel & badge ---------- */
+.data-table th { background: #f7f8fb; color: #6b7385; }
+.data-table td { color: #4a5368; }
+.data-table td:first-child { color: #2a3042; }
+.data-table tbody tr:hover { background: #f6f6fe; }
+.icon-action:hover { color: var(--c-purple); border-color: #c9c7f4; }
+
+.tag-in  { color: #1e8a45; background: #e3f6ea; }
+.tag-out { color: #c63d3d; background: #fdeaea; }
+.amt-in  { color: #1e8a45; }
+.amt-out { color: #d63c3c; }
+
+/* ---------- 7. Grafik ---------- */
+.bar { fill: #b4b2f0; }
+.bar:hover { fill: var(--c-purple); }
+.bar-leave, .bar-sale { fill: var(--c-purple); }
+.progress i { background: var(--c-purple); }
+.legend-dot.blue { background: var(--c-blue); }
+.text-link { color: var(--c-purple); }
+
+/* =====================================================
+   MODE GELAP  (aktif kalau <html data-theme="dark">)
+   ===================================================== */
+[data-theme="dark"] {
+  --ink: #e6e8ef;
+  --muted: #9aa1b5;
+  --line: #343b50;
+  --paper: #222737;
+  --canvas: #181b27;
+  --green-soft: #2c2f55;
+  --shadow: none;
+  color-scheme: dark;
+}
+
+/* Sidebar mode gelap */
+[data-theme="dark"] .sidebar { background: #141824; border-right-color: transparent; }
+[data-theme="dark"] .brand-copy strong,
+[data-theme="dark"] .sidebar-help strong,
+[data-theme="dark"] .profile-copy strong { color: #fff; }
+[data-theme="dark"] .brand-copy small,
+[data-theme="dark"] .sidebar-help span,
+[data-theme="dark"] .help-open,
+[data-theme="dark"] .profile-copy span,
+[data-theme="dark"] .profile-dots { color: #9aa1b5; }
+[data-theme="dark"] .sidebar-label { color: #6f768c; }
+[data-theme="dark"] .brand-mark { background: rgba(255, 255, 255, .1); }
+[data-theme="dark"] .brand-mark span { background: #8f8dff; }
+[data-theme="dark"] .nav-link { color: #c3c8d6; }
+[data-theme="dark"] .nav-link:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+[data-theme="dark"] .nav-link.active {
+  color: #fff;
+  background: rgba(255, 255, 255, .1);
+  box-shadow: inset 4px 0 0 #8f8dff;
+}
+[data-theme="dark"] .nav-divider { background: rgba(255, 255, 255, .08); }
+[data-theme="dark"] .sidebar-help { background: rgba(255, 255, 255, .06); }
+[data-theme="dark"] .profile { border-top-color: rgba(255, 255, 255, .1); }
+[data-theme="dark"] .topbar { background: #222737; border-bottom-color: var(--line); }
+[data-theme="dark"] .breadcrumbs strong,
+[data-theme="dark"] .top-date { color: #e6e8ef; }
+[data-theme="dark"] .breadcrumbs,
+[data-theme="dark"] .breadcrumbs b { color: #8d93a8; }
+
+[data-theme="dark"] .card,
+[data-theme="dark"] .modal { background: var(--paper); border-color: var(--line); }
+[data-theme="dark"] .modal-close { background: #2d3347; color: #c3c8d6; }
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] .alarm-name,
+[data-theme="dark"] .donut-item strong,
+[data-theme="dark"] .expense-row strong,
+[data-theme="dark"] .alarm-count-row strong,
+[data-theme="dark"] .alarm-count-row > b { color: #e6e8ef; }
+
+[data-theme="dark"] .page-subtitle,
+[data-theme="dark"] .card-description,
+[data-theme="dark"] .alarm-detail,
+[data-theme="dark"] .chart-legend,
+[data-theme="dark"] .donut-item,
+[data-theme="dark"] .expense-row,
+[data-theme="dark"] .stock-summary span,
+[data-theme="dark"] .table-foot,
+[data-theme="dark"] .alarm-count-row small,
+[data-theme="dark"] .field label,
+[data-theme="dark"] .guide-card p,
+[data-theme="dark"] .guide-card li { color: var(--muted); }
+
+[data-theme="dark"] .data-table th { background: #1d2231; color: #9aa1b5; border-bottom-color: var(--line); }
+[data-theme="dark"] .data-table td { color: #c3c8d6; border-bottom-color: #2d3347; }
+[data-theme="dark"] .data-table td:first-child { color: #fff; }
+[data-theme="dark"] .data-table tbody tr:hover { background: #283049; }
+[data-theme="dark"] .table-foot,
+[data-theme="dark"] .alarm-row,
+[data-theme="dark"] .stock-summary,
+[data-theme="dark"] .expense-list,
+[data-theme="dark"] .modal-actions { border-color: var(--line); }
+
+[data-theme="dark"] .filter-select,
+[data-theme="dark"] .search-input,
+[data-theme="dark"] .field input,
+[data-theme="dark"] .field select,
+[data-theme="dark"] .field textarea,
+[data-theme="dark"] .button-quiet,
+[data-theme="dark"] .mobile-menu,
+[data-theme="dark"] .icon-action {
+  background: #1d2231;
+  border-color: var(--line);
+  color: #e6e8ef;
+}
+
+[data-theme="dark"] .progress { background: #343b50; }
+[data-theme="dark"] .grid-line { stroke: #343b50; }
+[data-theme="dark"] .chart-label { fill: #9aa1b5; }
+[data-theme="dark"] .bar { fill: #6e6cc9; }
+[data-theme="dark"] .filter-note { background: #2c2f55; color: #c3c8d6; }
+[data-theme="dark"] .toast { background: #1f3a2b; border-color: #2d5a42; color: #b7f0cc; }
+
+[data-theme="dark"] .tag-in  { color: #6ee7a0; background: rgba(46, 184, 92, .16); }
+[data-theme="dark"] .tag-out { color: #ff9a9a; background: rgba(229, 83, 83, .16); }
+[data-theme="dark"] .amt-in  { color: #6ee7a0; }
+[data-theme="dark"] .amt-out { color: #ff9a9a; }
+
+html:not([data-theme="dark"]) .sidebar { background: #fff; border-right: 1px solid var(--line); }
+html:not([data-theme="dark"]) .brand-copy strong,
+html:not([data-theme="dark"]) .sidebar-help strong,
+html:not([data-theme="dark"]) .profile-copy strong { color: var(--ink); }
+html:not([data-theme="dark"]) .brand-copy small,
+html:not([data-theme="dark"]) .sidebar-help span,
+html:not([data-theme="dark"]) .profile-copy span,
+html:not([data-theme="dark"]) .profile-dots,
+html:not([data-theme="dark"]) .help-open { color: var(--muted); }
+html:not([data-theme="dark"]) .sidebar-label { color: #9aa1b5; }
+html:not([data-theme="dark"]) .brand-mark { background: var(--green-soft); }
+html:not([data-theme="dark"]) .brand-mark span { background: var(--c-purple); }
+html:not([data-theme="dark"]) .nav-link { color: #5a6378; }
+html:not([data-theme="dark"]) .nav-link:hover { background: #f4f5fa; color: var(--ink); }
+html:not([data-theme="dark"]) .nav-link.active {
+  color: var(--green-dark); background: var(--green-soft);
+  box-shadow: inset 4px 0 0 var(--c-purple);
+}
+html:not([data-theme="dark"]) .nav-divider { background: var(--line); }
+html:not([data-theme="dark"]) .sidebar-help { background: #f5f6fb; }
+html:not([data-theme="dark"]) .profile { border-top-color: var(--line); }

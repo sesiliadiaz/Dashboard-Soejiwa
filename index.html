@@ -9,6 +9,210 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* =====================================================
+       TEMA SOEJIWA - gaya CoreUI (sidebar navy + kartu warna)
+       Pasang SETELAH styles.css supaya menimpa warna lama.
+       ===================================================== */
+
+    /* ---------- 1. Warna dasar ---------- */
+    :root {
+      --ink: #2a3042;
+      --muted: #667085;
+      --line: #e3e6ee;
+      --paper: #ffffff;
+      --canvas: #f3f4f7;
+
+      /* "green" dipakai di seluruh CSS lama, sekarang jadi ungu */
+      --green: #5856d6;
+      --green-dark: #4a47c0;
+      --green-soft: #ececfb;
+      --orange: #f9b115;
+      --red: #e55353;
+
+      --c-navy: #212631;
+      --c-purple: #5856d6;
+      --c-blue: #3399ff;
+      --c-yellow: #f0a30a;
+      --c-red: #e55353;
+      --c-green: #2eb85c;
+      --c-indigo: #321fdb;
+
+      --shadow: 0 2px 8px rgba(33, 38, 49, .07);
+    }
+
+    .card { border-color: var(--line); }
+    .topbar { background: var(--paper); }
+
+    /* ---------- 2. Sidebar navy ---------- */
+    .sidebar { background: var(--c-navy); border-right: 0; }
+    .brand-copy strong { color: #fff; }
+    .brand-copy small { color: #8d93a8; }
+    .brand-mark { background: rgba(255, 255, 255, .1); }
+    .brand-mark span { background: #8f8dff; }
+    .sidebar-label { color: #6f768c; }
+
+    .nav-link { color: #c3c8d6; }
+    .nav-link:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+    .nav-link.active {
+      color: #fff;
+      background: rgba(255, 255, 255, .1);
+      box-shadow: inset 4px 0 0 #8f8dff;
+    }
+    .nav-divider { background: rgba(255, 255, 255, .08); }
+    .nav-count { color: #fff; background: var(--c-red); }
+
+    .sidebar-help { background: rgba(255, 255, 255, .06); }
+    .sidebar-help strong { color: #fff; }
+    .sidebar-help span, .help-open { color: #9aa1b5; }
+    .help-icon { background: var(--c-purple); color: #fff; }
+
+    .profile { border-top-color: rgba(255, 255, 255, .1); }
+    .profile-copy strong { color: #fff; }
+    .profile-copy span, .profile-dots { color: #9aa1b5; }
+
+    /* ---------- 3. Kartu angka warna-warni (halaman Beranda) ---------- */
+    .metric-card { border: 0; color: #fff; box-shadow: 0 6px 16px rgba(33, 38, 49, .14); }
+    .metric-card:nth-child(1) { background: var(--c-purple); }
+    .metric-card:nth-child(2) { background: var(--c-blue); }
+    .metric-card:nth-child(3) { background: var(--c-yellow); }
+    .metric-card:nth-child(4) { background: var(--c-red); }
+    .metric-card:nth-child(5) { background: var(--c-green); }
+    .metric-card:nth-child(6) { background: var(--c-indigo); }
+
+    .metric-label, .metric-value, .metric-foot,
+    .metric-foot .positive, .metric-foot .warning { color: #fff; }
+    .metric-label, .metric-foot { opacity: .92; }
+    .metric-icon, .metric-icon.orange, .metric-icon.blue, .metric-icon.red {
+      background: rgba(255, 255, 255, .22);
+      color: #fff;
+    }
+
+    /* ---------- 4. Kartu ringkasan (halaman Catatan Keuangan) ---------- */
+    .summary-chip { border: 0; border-radius: 12px; color: #fff; box-shadow: 0 6px 16px rgba(33, 38, 49, .14); }
+    .summary-chip span { color: rgba(255, 255, 255, .92); }
+    .summary-chip strong { color: #fff; }
+    .summary-chip:nth-child(1) { background: var(--c-green); }
+    .summary-chip:nth-child(2) { background: var(--c-red); }
+    .summary-chip:nth-child(3) { background: var(--c-purple); }
+
+    /* ---------- 5. Tombol ---------- */
+    .button-dark {
+      background: var(--c-purple);
+      border-color: var(--c-purple);
+      box-shadow: 0 6px 16px rgba(88, 86, 214, .3);
+    }
+    .button-dark:hover { background: #4a47c0; }
+    .button-orange { background: var(--c-yellow); border-color: var(--c-yellow); color: #fff; }
+    .button-quiet:hover { border-color: #c9c7f4; color: var(--c-purple); }
+
+    .filter-select:focus, .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: #8f8dff;
+      box-shadow: 0 0 0 3px rgba(88, 86, 214, .15);
+    }
+
+    /* ---------- 6. Tabel & badge ---------- */
+    .data-table th { background: #f7f8fb; color: #6b7385; }
+    .data-table td { color: #4a5368; }
+    .data-table td:first-child { color: #2a3042; }
+    .data-table tbody tr:hover { background: #f6f6fe; }
+    .icon-action:hover { color: var(--c-purple); border-color: #c9c7f4; }
+
+    .tag-in  { color: #1e8a45; background: #e3f6ea; }
+    .tag-out { color: #c63d3d; background: #fdeaea; }
+    .amt-in  { color: #1e8a45; }
+    .amt-out { color: #d63c3c; }
+
+    /* ---------- 7. Grafik ---------- */
+    .bar { fill: #b4b2f0; }
+    .bar:hover { fill: var(--c-purple); }
+    .bar-leave, .bar-sale { fill: var(--c-purple); }
+    .progress i { background: var(--c-purple); }
+    .legend-dot.blue { background: var(--c-blue); }
+    .text-link { color: var(--c-purple); }
+
+    /* =====================================================
+       MODE GELAP  (aktif kalau <html data-theme="dark">)
+       ===================================================== */
+    [data-theme="dark"] {
+      --ink: #e6e8ef;
+      --muted: #9aa1b5;
+      --line: #343b50;
+      --paper: #222737;
+      --canvas: #181b27;
+      --green-soft: #2c2f55;
+      --shadow: none;
+      color-scheme: dark;
+    }
+
+    [data-theme="dark"] .sidebar { background: #141824; }
+    [data-theme="dark"] .topbar { background: #222737; border-bottom-color: var(--line); }
+    [data-theme="dark"] .breadcrumbs strong,
+    [data-theme="dark"] .top-date { color: #e6e8ef; }
+    [data-theme="dark"] .breadcrumbs,
+    [data-theme="dark"] .breadcrumbs b { color: #8d93a8; }
+
+    [data-theme="dark"] .card,
+    [data-theme="dark"] .modal { background: var(--paper); border-color: var(--line); }
+    [data-theme="dark"] .modal-close { background: #2d3347; color: #c3c8d6; }
+
+    [data-theme="dark"] h1,
+    [data-theme="dark"] h2,
+    [data-theme="dark"] h3,
+    [data-theme="dark"] .alarm-name,
+    [data-theme="dark"] .donut-item strong,
+    [data-theme="dark"] .expense-row strong,
+    [data-theme="dark"] .alarm-count-row strong,
+    [data-theme="dark"] .alarm-count-row > b { color: #e6e8ef; }
+
+    [data-theme="dark"] .page-subtitle,
+    [data-theme="dark"] .card-description,
+    [data-theme="dark"] .alarm-detail,
+    [data-theme="dark"] .chart-legend,
+    [data-theme="dark"] .donut-item,
+    [data-theme="dark"] .expense-row,
+    [data-theme="dark"] .stock-summary span,
+    [data-theme="dark"] .table-foot,
+    [data-theme="dark"] .alarm-count-row small,
+    [data-theme="dark"] .field label,
+    [data-theme="dark"] .guide-card p,
+    [data-theme="dark"] .guide-card li { color: var(--muted); }
+
+    [data-theme="dark"] .data-table th { background: #1d2231; color: #9aa1b5; border-bottom-color: var(--line); }
+    [data-theme="dark"] .data-table td { color: #c3c8d6; border-bottom-color: #2d3347; }
+    [data-theme="dark"] .data-table td:first-child { color: #fff; }
+    [data-theme="dark"] .data-table tbody tr:hover { background: #283049; }
+    [data-theme="dark"] .table-foot,
+    [data-theme="dark"] .alarm-row,
+    [data-theme="dark"] .stock-summary,
+    [data-theme="dark"] .expense-list,
+    [data-theme="dark"] .modal-actions { border-color: var(--line); }
+
+    [data-theme="dark"] .filter-select,
+    [data-theme="dark"] .search-input,
+    [data-theme="dark"] .field input,
+    [data-theme="dark"] .field select,
+    [data-theme="dark"] .field textarea,
+    [data-theme="dark"] .button-quiet,
+    [data-theme="dark"] .mobile-menu,
+    [data-theme="dark"] .icon-action {
+      background: #1d2231;
+      border-color: var(--line);
+      color: #e6e8ef;
+    }
+
+    [data-theme="dark"] .progress { background: #343b50; }
+    [data-theme="dark"] .grid-line { stroke: #343b50; }
+    [data-theme="dark"] .chart-label { fill: #9aa1b5; }
+    [data-theme="dark"] .bar { fill: #6e6cc9; }
+    [data-theme="dark"] .filter-note { background: #2c2f55; color: #c3c8d6; }
+    [data-theme="dark"] .toast { background: #1f3a2b; border-color: #2d5a42; color: #b7f0cc; }
+
+    [data-theme="dark"] .tag-in  { color: #6ee7a0; background: rgba(46, 184, 92, .16); }
+    [data-theme="dark"] .tag-out { color: #ff9a9a; background: rgba(229, 83, 83, .16); }
+    [data-theme="dark"] .amt-in  { color: #6ee7a0; }
+    [data-theme="dark"] .amt-out { color: #ff9a9a; }
+  </style>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="initial-data.js"></script>
   <script defer src="app.js"></script>
