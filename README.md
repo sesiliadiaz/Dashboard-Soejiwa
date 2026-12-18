@@ -10,7 +10,7 @@ Buka terminal PowerShell, lalu jalankan:
 start .\Dasboard-Soejiwa.html
 ```
 
-Dashboard akan terbuka di browser default. Terminal tidak perlu dibiarkan berjalan.
+Dashboard akan terbuka di browser default, terminal tidak perlu dibiarkan berjalan.
 
 Alternatif: buka folder proyek di File Explorer, lalu klik dua kali `Dasboard-Soejiwa.html`.
 
