@@ -525,11 +525,12 @@
     if(page==="overview") content.innerHTML=renderOverview();
     else if(page==="Pengaturan") content.innerHTML=renderSettings();
     else if(page==="Panduan") content.innerHTML=renderGuide();
-    else content.innerHTML=renderDataPage(page);
+    else if(definitions[page]) content.innerHTML=renderDataPage(page);
+    else { page="overview"; content.innerHTML=renderOverview(); }
     bindContent();
   }
   function bindContent() {
-    document.querySelectorAll("[data-page]").forEach(node=>node.addEventListener("click",()=>setPage(node.dataset.page)));
+    
     const year=document.getElementById("year-filter"),month=document.getElementById("month-filter");
     if(year) year.addEventListener("change",()=>{selectedYear=Number(year.value);render();});
     if(month) month.addEventListener("change",()=>{selectedMonth=Number(month.value);render();});
@@ -722,6 +723,7 @@
     reader.readAsArrayBuffer(file);
   }
   document.getElementById("current-date").textContent=new Date().toLocaleDateString("id-ID",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+  document.addEventListener("click",event=>{const node=event.target.closest("[data-page]");if(node)setPage(node.dataset.page);});
   document.getElementById("menu-toggle").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
   document.getElementById("import-button").addEventListener("click",()=>document.getElementById("file-input").click());
   document.getElementById("file-input").addEventListener("change",event=>{const file=event.target.files?.[0];if(file)importWorkbook(file);event.target.value="";});
