@@ -19,7 +19,7 @@
       { id: "Stok", label: "Stok & opname", icon: "▤" },
       { id: "Mutasi", label: "Mutasi stok", icon: "⇄" },
       { id: "Gramasi", label: "Gramasi & resep", icon: "◉" },
-      { id: "Menu", label: "Menu & hargaa", icon: "▧" }
+      { id: "Menu", label: "Menu & harga", icon: "▧" }
     ] },
     { title: "TIM", items: [
       { id: "Karyawan", label: "Karyawan", icon: "♧" },
@@ -100,18 +100,42 @@
   let state = loadState();
   let page = "overview";
   let search = "";
-  let selectedYear = 2026;
-  let selectedMonth = 9;
+  const nowDate = new Date();
+  let selectedYear = nowDate.getFullYear();
+  let selectedMonth = nowDate.getMonth() + 1;
   let visibleRows = 10;
 
   function loadState() {
     try {
       const saved = localStorage.getItem(storageKey);
-      if (saved) return JSON.parse(saved);
+      if (saved) return repairLists(JSON.parse(saved));
     } catch (error) {
       console.warn("Data lokal tidak dapat dibaca.", error);
     }
     return JSON.parse(JSON.stringify(original));
+  }
+  function repairLists(data) {
+    // Perbaiki daftar pilihan yang sempat tersimpan menyatu dengan tanda \n literal.
+    const lists = data && data.settings && data.settings.lists;
+    if (!lists) return data;
+    Object.keys(lists).forEach(key => {
+      if (!Array.isArray(lists[key])) return;
+      lists[key] = lists[key].flatMap(value => {
+        if (typeof value !== "string" || !value.includes("\\n")) return [value];
+        return value.split("\\n").map(v => v.trim()).filter(Boolean).map(v => key === "years" ? Number(v) : v);
+      });
+    });
+    return data;
+  }
+  function pad2(n) { return String(n).padStart(2, "0"); }
+  function todayISO() {
+    const d = new Date();
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  }
+  function dateToISO(date) {
+    // Tambah 12 jam agar selisih detik/zona waktu dari Excel tidak menggeser tanggal.
+    const d = new Date(date.getTime() + 12 * 3600 * 1000);
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
   }
   function persist() {
     try {
@@ -464,7 +488,7 @@
       const rowActions=sheet==="Gaji"?"":`<td><div class="row-actions"><button class="icon-action" data-action="edit" data-sheet="${sheet}" data-index="${sourceIndex}" title="Ubah">${editLabel}</button><button class="icon-action danger" data-action="delete" data-sheet="${sheet}" data-index="${sourceIndex}" title="Hapus">${deleteLabel}</button></div></td>`;
       return `<tr>${cells}${rowActions}</tr>`;
     }).join("");
-    const topActions=sheet==="Gaji"?`<span class="badge green">${monthNames[selectedMonth-1]} ${selectedYear}</span>`:`<button class="button button-dark" data-action="add" data-sheet="${sheet}"><span class="button-symbol">＋</span>Tambah ${def.singular}</button>`;
+    const topActions=sheet==="Gaji"?`<span class="badge green">${monthNames[selectedMonth-1]} ${selectedYear}</span>`:`${sheet==="Mutasi"?'<button class="button button-quiet" data-action="sale" data-sheet="Mutasi">Catat penjualan</button> ':""}<button class="button button-dark" data-action="add" data-sheet="${sheet}"><span class="button-symbol">＋</span>Tambah ${def.singular}</button>`;
     const total=sheet==="Stok"?`<div class="summary-strip">${summary("Total item",rows.length)}${summary("Item perlu restok",rows.filter(r=>r.Status!=="AMAN").length)}${summary("Nilai persediaan",idr(rows.reduce((s,r)=>s+num(r["Nilai Stok (Rp)"]),0),true))}</div>`:
       sheet==="Menu"?`<div class="summary-strip">${summary("Total menu",rows.length)}${summary("Menu beralarm",rows.filter(r=>r["Status Gabungan"]!=="OK").length)}${summary("Kategori",new Set(rows.map(r=>r.Kategori)).size)}</div>`:
       sheet==="Gaji"?`<div class="summary-strip">${summary("Total gaji bersih",idr(rows.reduce((s,r)=>s+num(r["GAJI BERSIH"]),0),true))}${summary("Karyawan",rows.length)}${summary("Hari kerja",state.settings.workingDays)}</div>`:
@@ -488,7 +512,7 @@
     ];
     const listNames={incomeCategories:"Kategori pemasukan",expenseCategories:"Kategori pengeluaran",paymentMethods:"Metode pembayaran",attendanceStatuses:"Status absensi",months:"Bulan",units:"Satuan",transactionTypes:"Jenis transaksi",mutationTypes:"Jenis mutasi",menuCategories:"Kategori menu",years:"Tahun"};
     return `${header("Pengaturan", "Sesuaikan aturan usaha dan pilihan yang digunakan di formulir operasional.")}
-      <form class="card card-pad settings-form" id="settings-form"><div class="settings-intro"><div class="metric-icon">⚙</div><div><h2>Aturan operasional</h2><p class="card-description">Perubahan akan langsung diterapkan pada kalkulasi dashboard.</p></div></div><div class="form-grid settings-grid">${keys.map(([key,label,type])=>`<div class="field"><label for="setting-${key}">${label}</label><input id="setting-${key}" name="${key}" type="${type}" ${type==="number"?'step="any" min="0"':""} value="${esc(s[key])}"></div>`).join("")}</div><div class="settings-intro settings-list-heading"><div><h2>Daftar pilihan</h2><p class="card-description">Satu pilihan per baris. Daftar ini digunakan pada dropdown modul.</p></div></div><div class="form-grid">${Object.entries(listNames).map(([key,label])=>`<div class="field"><label for="list-${key}">${label}</label><textarea id="list-${key}" name="list-${key}" rows="3">${esc((lists[key]||[]).join("\\n"))}</textarea></div>`).join("")}</div><div class="modal-actions"><button class="button button-dark" type="submit">Simpan pengaturan</button></div></form>`;
+      <form class="card card-pad settings-form" id="settings-form"><div class="settings-intro"><div class="metric-icon">⚙</div><div><h2>Aturan operasional</h2><p class="card-description">Perubahan akan langsung diterapkan pada kalkulasi dashboard.</p></div></div><div class="form-grid settings-grid">${keys.map(([key,label,type])=>`<div class="field"><label for="setting-${key}">${label}</label><input id="setting-${key}" name="${key}" type="${type}" ${type==="number"?'step="any" min="0"':""} value="${esc(s[key])}"></div>`).join("")}</div><div class="settings-intro settings-list-heading"><div><h2>Daftar pilihan</h2><p class="card-description">Satu pilihan per baris. Daftar ini digunakan pada dropdown modul.</p></div></div><div class="form-grid">${Object.entries(listNames).map(([key,label])=>`<div class="field"><label for="list-${key}">${label}</label><textarea id="list-${key}" name="list-${key}" rows="3">${esc((lists[key]||[]).join("\n"))}</textarea></div>`).join("")}</div><div class="modal-actions"><button class="button button-dark" type="submit">Simpan pengaturan</button></div></form>`;
   }
   function renderGuide() {
     const cards=[
@@ -525,6 +549,7 @@
   }
   function handleAction(button) {
     const sheet=button.dataset.sheet,action=button.dataset.action,index=Number(button.dataset.index);
+    if(action==="sale") { openSaleForm(); return; }
     if(action==="add") openForm(sheet,null);
     if(action==="edit") openForm(sheet,index);
     if(action==="delete") {
@@ -540,7 +565,7 @@
     return `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><div><div class="eyebrow">${index==null?"TAMBAH DATA":"UBAH DATA"}</div><h2 id="modal-title">${index==null?"Tambah":"Ubah"} ${def.singular}</h2></div><button class="modal-close" type="button" aria-label="Tutup">×</button></div><form id="record-form" data-sheet="${sheet}" data-index="${index==null?"":index}"><div class="form-grid">${def.fields.map(field=>{
       let value=row[field.key]??"";
       if(sheet==="Stok"&&field.key==="Stok Fisik (Opname)"&&value==null)value="";
-      if(field.key==="Tanggal"&&!value)value=new Date().toISOString().slice(0,10);
+      if(field.key==="Tanggal"&&!value)value=todayISO();
       if(field.type==="select"){
         const opts=optionValues(field.options);
         return `<div class="field"><label for="field-${field.key}">${field.label}</label><select id="field-${field.key}" name="${esc(field.key)}"><option value="">Pilih ${field.label.toLowerCase()}</option>${opts.map(o=>`<option value="${esc(o)}"${String(value)===String(o)?" selected":""}>${esc(o)}</option>`).join("")}</select></div>`;
@@ -560,6 +585,35 @@
     layer.addEventListener("click",event=>{if(event.target===layer)closeModal();});
     layer.querySelector("#record-form").addEventListener("submit",event=>saveRecord(event,sheet,index));
     layer.querySelector("input,select")?.focus();
+  }
+  function openSaleForm() {
+    const layer=document.getElementById("modal-layer");
+    const menus=getSheet("Menu").map(m=>m["Nama Menu"]).filter(Boolean);
+    layer.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><div><div class="eyebrow">PENJUALAN</div><h2 id="modal-title">Catat penjualan menu</h2></div><button class="modal-close" type="button" aria-label="Tutup">×</button></div><form id="sale-form"><div class="form-grid"><div class="field"><label for="sale-date">Tanggal</label><input id="sale-date" name="date" type="date" value="${todayISO()}"></div><div class="field"><label for="sale-menu">Menu</label><select id="sale-menu" name="menu"><option value="">Pilih menu</option>${menus.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join("")}</select></div><div class="field"><label for="sale-qty">Jumlah porsi terjual</label><input id="sale-qty" name="qty" type="number" min="1" step="1" value="1"><small class="field-hint">Bahan sesuai resep otomatis dikurangi lewat mutasi Keluar.</small></div></div><div class="modal-actions"><button type="button" class="button button-quiet modal-cancel">Batal</button><button class="button button-dark" type="submit">Simpan penjualan</button></div></form></div>`;
+    layer.classList.add("open");layer.setAttribute("aria-hidden","false");
+    layer.querySelector(".modal-close").addEventListener("click",closeModal);
+    layer.querySelector(".modal-cancel").addEventListener("click",closeModal);
+    layer.addEventListener("click",event=>{if(event.target===layer)closeModal();});
+    layer.querySelector("#sale-form").addEventListener("submit",saveSale);
+    layer.querySelector("select")?.focus();
+  }
+  function saveSale(event) {
+    event.preventDefault();
+    const data=new FormData(event.currentTarget);
+    const date=data.get("date"),menu=data.get("menu"),qty=Math.floor(num(data.get("qty")));
+    if(!date||!menu||qty<1){toast("Lengkapi tanggal, menu, dan jumlah porsi.",true);return;}
+    const recipe=getSheet("Gramasi").filter(r=>r["Menu"]===menu);
+    if(!recipe.length){toast("Menu ini belum punya resep di Gramasi & resep.",true);return;}
+    const stocks=stockRows();
+    const lacking=recipe.filter(r=>{const st=stocks.find(x=>x["Kode"]===r["Kode Bahan"]);return !st||num(st["Stok Sistem"])<num(r["Takaran / Porsi"])*qty;});
+    if(lacking.length&&!window.confirm(`Stok tidak cukup untuk: ${lacking.map(r=>r["Nama Bahan"]||r["Kode Bahan"]).join(", ")}. Tetap catat penjualan?`)) return;
+    const entries=recipe.map(r=>{
+      const st=stocks.find(x=>x["Kode"]===r["Kode Bahan"]);
+      return {"Tanggal":date,"Kode Barang":r["Kode Bahan"],"Nama Barang":(st&&st["Nama Barang"])||r["Nama Bahan"]||"","Jenis":"Keluar","Jumlah":num(r["Takaran / Porsi"])*qty,"Keterangan":`Penjualan: ${menu} ×${qty}`};
+    });
+    state.sheets.Mutasi=state.sheets.Mutasi||[];
+    state.sheets.Mutasi.unshift(...entries);
+    persist();closeModal();render();toast(`Penjualan dicatat. ${entries.length} bahan dikurangi dari stok.`);
   }
   function closeModal() { const layer=document.getElementById("modal-layer");layer.classList.remove("open");layer.setAttribute("aria-hidden","true");layer.innerHTML=""; }
   function saveRecord(event,sheet,index) {
@@ -645,7 +699,7 @@
       const item={};
       headers.forEach((name,i)=>{
         const value=row[i]??"";
-        item[name]=value instanceof Date?value.toISOString().slice(0,10):value;
+        item[name]=value instanceof Date?dateToISO(value):value;
       });
       return item;
     });

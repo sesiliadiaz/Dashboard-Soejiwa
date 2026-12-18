@@ -7,14 +7,14 @@ Dashboard berbasis HTML, CSS, dan JavaScript untuk melihat dan mengelola data op
 Buka terminal PowerShell, lalu jalankan:
 
 ```powershell
-start .\index.html
+start .\Dasboard-Soejiwa.html
 ```
 
 Dashboard akan terbuka di browser default. Terminal tidak perlu dibiarkan berjalan.
 
-Alternatif: buka folder proyek di File Explorer, lalu klik dua kali `index.html`.
+Alternatif: buka folder proyek di File Explorer, lalu klik dua kali `Dasboard-Soejiwa.html`.
 
-## Fiturr
+## Fitur
 
 - Ringkasan keuangan, grafik pemasukan dan pengeluaran, pemasukan harian, pengeluaran per kategori, serta rekap absensi.
 - Pengelolaan transaksi, stok dan opname, mutasi stok, gramasi dan resep, menu dan harga, karyawan, absensi, serta rekap gaji.
@@ -26,11 +26,11 @@ Alternatif: buka folder proyek di File Explorer, lalu klik dua kali `index.html`
 
 Perubahan disimpan di `localStorage` browser, bukan ke cloud. Data hanya tersedia pada browser dan profil pengguna yang sama. Gunakan Ekspor Excel untuk membuat salinan cadangan.
 
-Fitur impor dan ekspor Excel memuat library dari CDN, sehingga memerlukan koneksi internet. Fitur dashboard lainnya berjalran lokal
+Fitur impor dan ekspor Excel memuat library dari CDN, sehingga memerlukan koneksi internet. Fitur dashboard lainnya berjalan lokal.
 
 ## Berkas proyek
 
-- `index.html` — halaman utama dan pemuatan aset.
+- `Dasboard-Soejiwa.html` — halaman utama dan pemuatan aset.
 - `styles.css` — tampilan dan tata letak responsif.
 - `app.js` — navigasi, kalkulasi, formulir, impor/ekspor, dan penyimpanan lokal.
 - `initial-data.js` — data awal dashboard.
