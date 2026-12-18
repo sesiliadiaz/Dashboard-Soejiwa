@@ -204,7 +204,7 @@
       const sale = num(menu["Harga Jual Aktual (Rp)"]);
       const margin = sale > 0 ? (sale - hpp) / sale : 0;
       const priceAlarm = !recipes.length ? "BELUM ADA RESEP" : !sale ? "ISI HARGA JUAL" : margin < target ? "MARGIN KURANG" : "OK";
-      const stockAlarm = servings <= 0 ? "HABIS" : servings < num(state.settings.criticalPortions) ? "STOK KRITIS" : "AMAN";
+      const stockAlarm = servings <= 0 ? "HABIS" : servings < num(state.settings.criticalPortions) ? "KRITIS" : "AMAN";
       const overall = priceAlarm !== "OK" ? priceAlarm : stockAlarm !== "AMAN" ? `STOK ${stockAlarm}` : "OK";
       return { ...menu, __sourceIndex: sourceIndex, "HPP / Porsi (Rp)": hpp, "Harga Rekomendasi (Rp)": recommended, "Laba / Porsi (Rp)": sale - hpp, "Margin Aktual": margin, "Porsi Tersedia (dari stok)": servings === Infinity ? 0 : servings, "Alarm Harga": priceAlarm, "Alarm Stok": stockAlarm, "Status Gabungan": overall };
     });
@@ -376,7 +376,7 @@
       {key:"Alpa",name:"Alpa",className:"bar-absent"}
     ];
     const attendanceLegend=`<div class="chart-legend"><span class="legend-item"><i class="legend-dot"></i>Izin</span><span class="legend-item"><i class="legend-dot orange"></i>Sakit</span><span class="legend-item"><i class="legend-dot red"></i>Alpa</span></div>`;
-    return `${header("Dahboard Soejiwa", "Pantau performa usaha dan kondisi operasional dalam satu tampilan.", filters())}
+    return `${header("Dashboard Soejiwa", "Pantau performa usaha dan kondisi operasional dalam satu tampilan.", filters())}
       <div class="filter-note"><span>◷</span><span>Menampilkan performa <strong>${monthName} ${selectedYear}</strong> · Data diperbarui otomatis dari catatan operasional.</span></div>
       <div class="metric-grid">
         ${metric("Total pemasukan", idr(totals.income,true), `Dari ${totals.transactions.filter(t=>t.Jenis==="Pemasukan").length} transaksi`, "↗", "")}
@@ -514,16 +514,8 @@
     return `${header("Pengaturan", "Sesuaikan aturan usaha dan pilihan yang digunakan di formulir operasional.")}
       <form class="card card-pad settings-form" id="settings-form"><div class="settings-intro"><div class="metric-icon">⚙</div><div><h2>Aturan operasional</h2><p class="card-description">Perubahan akan langsung diterapkan pada kalkulasi dashboard.</p></div></div><div class="form-grid settings-grid">${keys.map(([key,label,type])=>`<div class="field"><label for="setting-${key}">${label}</label><input id="setting-${key}" name="${key}" type="${type}" ${type==="number"?'step="any" min="0"':""} value="${esc(s[key])}"></div>`).join("")}</div><div class="settings-intro settings-list-heading"><div><h2>Daftar pilihan</h2><p class="card-description">Satu pilihan per baris. Daftar ini digunakan pada dropdown modul.</p></div></div><div class="form-grid">${Object.entries(listNames).map(([key,label])=>`<div class="field"><label for="list-${key}">${label}</label><textarea id="list-${key}" name="list-${key}" rows="3">${esc((lists[key]||[]).join("\n"))}</textarea></div>`).join("")}</div><div class="modal-actions"><button class="button button-dark" type="submit">Simpan pengaturan</button></div></form>`;
   }
-  function renderGuide() {
-    const cards=[
-      ["01","Siapkan data dasar","Mulai dengan mengisi nama usaha, hari kerja, aturan potongan, dan pembulatan harga di Pengaturan. Tambahkan master barang dan data karyawan sebelum operasional."],
-      ["02","Catat operasional","Catat pemasukan dan pengeluaran di Transaksi. Tambahkan stok masuk atau keluar di Mutasi. Untuk stok opname, ubah jumlah fisik pada halaman Stok."],
-      ["03","Atur menu dan resep","Daftarkan menu, lalu isi setiap bahan dan takaran per porsi di Gramasi. HPP, harga rekomendasi, margin, dan alarm stok menu dihitung otomatis."],
-      ["04","Kelola absensi dan gaji","Cukup masukkan karyawan yang izin, sakit, atau alpa. Rekap gaji menyesuaikan periode yang dipilih, hari kerja, tunjangan, dan aturan potongan."],
-      ["05","Baca ringkasan","Pilih tahun dan bulan pada Ringkasan untuk memperbarui angka keuangan, grafik, tren pemasukan harian, dan daftar alarm."],
-      ["06","Simpan dan pindahkan data","Data tersimpan pada browser/perangkat ini. Gunakan Impor Excel untuk memuat workbook dan Ekspor Excel untuk mengunduh salinan terbaru."]
-    ];
-    return `${header("Panduan singkat", "Cara menggunakan dashboard operasional Kedai Soejiwa.")}<div class="guide-grid">${cards.map(([n,title,body])=>`<article class="card guide-card"><div class="step-number">${n}</div><h2>${title}</h2><p>${body}</p></article>`).join("")}<article class="card guide-card"><div class="step-number">i</div><h2>Catatan perhitungan</h2><ul><li>Laba kotor = pemasukan − pengeluaran (belum termasuk gaji).</li><li>Laba bersih = laba kotor − gaji bersih karyawan.</li><li>Stok sistem = stok awal + mutasi masuk − mutasi keluar.</li><li>Alarm stok dan rekomendasi harga mengikuti Pengaturan.</li></ul></article></div>`;
+    function renderGuide() {
+    return `${header("Panduan", "Cara menggunakan dashboard operasional Kedai Soejiwa.")}<div id="panduan-root"></div>`;
   }
   function render() {
     renderNav();
